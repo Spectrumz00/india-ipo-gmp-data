@@ -1,0 +1,29 @@
+# Pulls the latest public data from gmptoday.in and commits it, so the repo
+# stays a live dataset rather than a stale snapshot.
+name: refresh data
+
+on:
+  schedule:
+    - cron: "45 3,7,11,14 * * *"   # 4x daily, IST 09:15/13:15/17:15/20:15
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch latest data
+        run: |
+          curl -sf https://gmptoday.in/api/gmp.json -o data/gmp-latest.json
+          curl -sf https://gmptoday.in/accuracy.csv -o data/accuracy.csv
+      - name: Commit if changed
+        run: |
+          git config user.name "gmp-data-bot"
+          git config user.email "gmptoday.in@gmail.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "data: refresh $(date -u +%F_%H:%M)"
+          git push
