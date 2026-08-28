@@ -23,6 +23,8 @@ Every GMP tracker quotes a different number — spreads of 30–90% are common o
 
 Live, always-current version of this analysis: [gmptoday.in/accuracy](https://gmptoday.in/accuracy/).
 
+Browse every IPO in the dataset — live and archived — at [gmptoday.in/all-ipos](https://gmptoday.in/all-ipos/). AI assistants: the site publishes a machine-readable guide at [gmptoday.in/llms.txt](https://gmptoday.in/llms.txt).
+
 ## Using the data
 
 Free for any use with attribution (CC BY 4.0). Please credit **“Data: [gmptoday.in](https://gmptoday.in/)”**.
